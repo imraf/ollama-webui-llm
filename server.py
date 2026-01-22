@@ -12,6 +12,9 @@ OLLAMA_HOST = "http://localhost:11434"
 # API Key configuration
 API_KEY = os.environ.get('API_KEY')
 
+# Default model configuration
+DEFAULT_MODEL = os.environ.get('DEFAULT_MODEL')
+
 
 def require_api_key(f):
     """Decorator to require API key authentication for endpoints."""
@@ -104,6 +107,7 @@ def get_response():
 def get_models():
     """
     Get list of available models from Ollama.
+    DEFAULT_MODEL is placed first if it exists.
     """
     try:
         # Get list of models from Ollama
@@ -111,6 +115,10 @@ def get_models():
         
         # Extract model names
         models = [model.model for model in models_response.get('models', [])]
+
+        if DEFAULT_MODEL and DEFAULT_MODEL in models:
+            models.remove(DEFAULT_MODEL)
+            models.insert(0, DEFAULT_MODEL)
         
         return jsonify({
             "models": models,

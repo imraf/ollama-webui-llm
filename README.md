@@ -134,6 +134,7 @@ Environment variables:
 PORT=8080 python server.py     # Change port
 DEBUG=False python server.py   # Disable debug
 API_KEY=your-secret-key python server.py  # Set API key for authentication
+DEFAULT_MODEL=gpt-oss:20b      # Model preselected in /api/v1/models (if available)
 ```
 Ollama host (implicit): `http://localhost:11434`
 
